@@ -1,0 +1,37 @@
+{
+  "extends": "stylelint-config-standard-scss",
+  "reportDescriptionlessDisables": true,
+  "reportNeedlessDisables": true,
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      {
+        "resolveNestedSelectors": true,
+        "message": "Class names are lowercase words joined by single hyphens"
+      }
+    ],
+    "selector-nested-pattern": [
+      "^(?!&[-_]).+",
+      { "message": "Write the full class name instead of &-name" }
+    ],
+    "max-nesting-depth": [
+      2,
+      {
+        "ignore": ["blockless-at-rules", "pseudo-classes"],
+        "ignoreAtRules": ["media", "include", "supports"]
+      }
+    ],
+    "selector-max-id": 0,
+    "declaration-no-important": true,
+    "at-rule-disallowed-list": ["import"],
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": ["/^(rgb|hsl)a?$/", "/^(ok)?(lab|lch)$/", "hwb", "color"]
+  },
+  "overrides": [
+    {
+      "files": ["**/_variables.scss"],
+      "rules": { "color-no-hex": null }
+    }
+  ]
+}
