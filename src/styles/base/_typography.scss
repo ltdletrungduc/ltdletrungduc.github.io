@@ -1,0 +1,37 @@
+@use 'mixins' as *;
+
+html {
+  background: var(--color-pale);
+}
+
+body {
+  overflow-x: clip;
+  color: var(--color-black);
+  font-family: var(--font-text);
+  font-size: var(--size-text);
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  @include headline;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: var(--line-width) solid var(--color-blue);
+  outline-offset: var(--line-width);
+}
+
+.section-headline {
+  font-size: var(--size-section);
+}
+
+.small-headline {
+  font-size: var(--size-small-headline);
+}

@@ -1,0 +1,26 @@
+// A screenshot, or a close-up of one, with a blue box around the part being explained.
+// src/templates/close-up.ts works out the numbers.
+.inspector-view {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-pale-dark);
+}
+
+.inspector-image {
+  width: 100%;
+  transform: scale(var(--zoom, 1)) translate(var(--shift-x, 0), var(--shift-y, 0));
+  transform-origin: 0 0;
+}
+
+// White on both sides, because the screenshot may be blue too.
+.inspector-box {
+  position: absolute;
+
+  // Room for the outer white line when the area touches the edge.
+  inset: max(var(--line-width), var(--box-top)) max(var(--line-width), var(--box-right))
+    max(var(--line-width), var(--box-bottom)) max(var(--line-width), var(--box-left));
+  border: var(--line-width) solid var(--color-blue);
+  box-shadow:
+    0 0 0 var(--line-width) var(--color-white),
+    inset 0 0 0 var(--line-width) var(--color-white);
+}

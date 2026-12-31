@@ -1,0 +1,31 @@
+// Parts that look like a page before anyone styled it. The reset removed the
+// browser's own margins, so they are set again here.
+.plain-page {
+  display: flow-root; // keeps the margins inside, on the white
+  padding-inline: 0.5rem;
+  background: var(--color-white);
+  font-family: var(--font-plain);
+  font-size: 1rem;
+  line-height: 1.3;
+
+  p {
+    margin-block: 1rem;
+  }
+
+  hr {
+    margin-block: 0.5rem;
+  }
+}
+
+.plain-page-headline {
+  font-family: var(--font-plain);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+// The browser's own link colour.
+.plain-page-link {
+  color: linktext;
+  text-underline-offset: auto;
+}

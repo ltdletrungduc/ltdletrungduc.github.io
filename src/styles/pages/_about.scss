@@ -1,0 +1,21 @@
+@use '../base/mixins' as *;
+
+.about {
+  display: grid;
+  gap: var(--space-large);
+  align-items: end;
+  padding: var(--space-section) var(--page-margin);
+
+  @include from(tablet) {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+.about-text {
+  max-width: 52ch;
+  margin-top: var(--space-medium);
+}
+
+.about-portrait {
+  width: 100%;
+}

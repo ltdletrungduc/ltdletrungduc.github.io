@@ -1,0 +1,106 @@
+@use '../base/mixins' as *;
+
+.opening {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--header-height) var(--page-margin) clamp(6rem, 16svh, 10.625rem);
+  background: var(--color-black);
+  color: var(--color-pale);
+}
+
+// Fills the width: "Duc Le" is 2.86 times as wide as its font size, "Duc" alone 1.67 times.
+.opening-name {
+  --name-width: 1.67;
+  --name-height: 1.72;
+
+  margin-inline: -0.04em; // the empty space beside the D
+  font-size: min(
+    calc((100vw - 2 * var(--page-margin)) / var(--name-width)),
+    calc(74svh / var(--name-height))
+  );
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: 0;
+
+  @include from(tablet) {
+    --name-width: 2.86;
+    --name-height: 0.86;
+
+    white-space: nowrap;
+  }
+}
+
+.opening-word {
+  display: block;
+
+  @include from(tablet) {
+    display: inline;
+  }
+}
+
+.introduction {
+  @include headline;
+
+  max-width: 15ch;
+  padding: clamp(3.5rem, 5vw, 4.5rem) var(--page-margin) 0;
+  font-size: var(--size-introduction);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.projects {
+  display: grid;
+  gap: 2.5rem var(--space-medium);
+  margin-top: calc(var(--space-section) - var(--space-large));
+  padding: var(--space-large) var(--page-margin) 0;
+
+  @include from(tablet) {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 1.75rem;
+  }
+
+  // Four projects fill one screen, unless the window is too short for them.
+  @include from(desktop) {
+    @media (height >= 43.75rem) {
+      grid-template-rows: 1fr 1fr;
+      height: 100vh;
+      height: 100svh;
+      padding-block: var(--header-height) var(--space-medium);
+
+      .project-card-view {
+        aspect-ratio: auto;
+        min-height: 0;
+      }
+
+      .project-card {
+        min-height: 0;
+      }
+    }
+  }
+}
+
+.skills {
+  padding: var(--space-section) var(--page-margin) 0;
+}
+
+.skills-list {
+  display: grid;
+  gap: 2.25rem 1.75rem;
+  margin-top: 2.75rem;
+
+  @include from(tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include from(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.skills-tools {
+  max-width: 26ch;
+  margin-top: 0.75rem;
+}

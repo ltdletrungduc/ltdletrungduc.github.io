@@ -1,0 +1,36 @@
+// Every shared colour, size and space. This is the only file with colour codes.
+:root {
+  // Colours
+  --color-blue: #3d2bff;
+  --color-blue-light: #9d94ff; // blue text on black, where the main blue is too dark
+  --color-pale: #f0f1fa;
+  --color-pale-dark: #e4e6ef;
+  --color-slate: #2b2e3a;
+  --color-black: #000;
+  --color-white: #fff;
+
+  // Fonts
+  --font-headline: 'Bricolage Grotesque', sans-serif;
+  --font-text: 'Hanken Grotesk', sans-serif;
+  --font-plain: times, 'Times New Roman', serif;
+
+  // Type sizes
+  --size-text: 1.125rem;
+  --size-text-small: 1rem;
+  --size-introduction: clamp(2.125rem, 5.6vw, 5.75rem);
+  --size-page-title: clamp(3.125rem, 11vw, 11.875rem);
+  --size-section: clamp(2.25rem, 5.2vw, 5.25rem);
+  --size-small-headline: clamp(1.5rem, 2.3vw, 2.25rem);
+  --size-card-name: 1.3125rem;
+
+  // Spaces
+  --space-small: 0.625rem;
+  --space-medium: 1.25rem;
+  --space-large: clamp(1.75rem, 4vw, 4rem);
+  --space-section: clamp(5rem, 13vw, 11.875rem);
+  --page-margin: clamp(1.125rem, 3vw, 2.75rem);
+  --header-height: 5.75rem;
+
+  // Lines drawn around things, such as the inspector box
+  --line-width: 3px;
+}

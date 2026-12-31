@@ -1,23 +1,65 @@
 import type { Project } from '../data/projects.ts'
 import { site } from '../data/site.ts'
+import { contactLinks } from './contact-links.ts'
 import { html, type Html } from './html.ts'
+import { picture } from './picture.ts'
+import { projectCard } from './project-card.ts'
+
+const text = site.home
 
 export function home(projects: readonly Project[]): Html {
   return html`
-    <h1>${site.name}</h1>
-    <section id="work">
-      <h2>${site.home.workHeadline}</h2>
-      <ul>
-        ${projects.map(
-          (project) => html`<li><a href="/projects/${project.slug}/">${project.name}</a></li>`,
+    <div class="opening">
+      <h1 class="opening-name">
+        ${site.name.split(' ').map((word) => html`<span class="opening-word">${word}</span> `)}
+      </h1>
+    </div>
+    <p class="introduction">${text.introduction}</p>
+
+    <section id="work" aria-label="${text.workLabel}">
+      <ul class="projects">
+        ${projects.slice(0, 4).map(projectCard)}
+      </ul>
+    </section>
+
+    <section class="skills">
+      <h2 class="section-headline">${text.skillsHeadline}</h2>
+      <ul class="skills-list">
+        ${text.skills.map(
+          (skill) =>
+            html`<li>
+              <h3 class="small-headline">${skill.name}</h3>
+              <p class="skills-tools">${skill.tools.join(', ')}</p>
+            </li>`,
         )}
       </ul>
     </section>
-    <section id="about">
-      <h2>${site.home.aboutHeadline}</h2>
+
+    <section class="about" id="about">
+      <div>
+        <h2 class="section-headline">${text.aboutHeadline}</h2>
+        ${text.about.map((paragraph) => html`<p class="about-text">${paragraph}</p>`)}
+      </div>
+      ${picture(text.portrait, {
+        className: 'about-portrait',
+        sizes: '(width >= 47.5rem) 38vw, 100vw',
+      })}
     </section>
-    <section id="contact">
-      <h2>${site.home.contactHeadline}</h2>
+
+    <section class="contact plain-page" id="contact">
+      <h2 class="plain-page-headline">${text.contactHeadline}</h2>
+      <p>${text.contactLine}</p>
+      <a class="contact-button button button-large" href="mailto:${site.email}"
+        >${text.contactButton}</a
+      >
+      ${contactLinks()}
     </section>
+  `
+}
+
+export function homeFooter(): Html {
+  return html`
+    <hr />
+    <p>${text.footerLine}</p>
   `
 }

@@ -1,2 +1,17 @@
 // Loads every style file, in this order: base, layout, components, pages.
 @use 'base/reset';
+@use 'base/variables';
+@use 'base/fonts';
+@use 'base/typography';
+@use 'layout/header';
+@use 'layout/footer';
+@use 'components/button';
+@use 'components/inspector-box';
+@use 'components/placeholder-tag';
+@use 'components/plain-page';
+@use 'components/project-card';
+@use 'pages/home';
+@use 'pages/about';
+@use 'pages/contact';
+@use 'pages/case-study';
+@use 'pages/not-found';

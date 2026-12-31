@@ -1,0 +1,124 @@
+@use '../base/mixins' as *;
+
+.case-study-top {
+  display: grid;
+  gap: 2.5rem;
+  align-items: end;
+  padding: var(--space-large) var(--page-margin) var(--space-section);
+
+  @include from(tablet) {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.case-study-title {
+  display: grid;
+  gap: var(--space-medium);
+}
+
+.case-study-name {
+  font-size: var(--size-page-title);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.case-study-facts {
+  display: grid;
+  gap: 1.125rem;
+
+  dt {
+    color: var(--color-slate);
+    font-size: var(--size-text-small);
+  }
+
+  dd {
+    font-weight: 500;
+  }
+}
+
+// One row per step: the text, and the part of the screenshot it talks about.
+.inspect {
+  display: grid;
+  gap: var(--space-section);
+  padding-inline: var(--page-margin);
+}
+
+.inspect-step {
+  display: grid;
+  gap: var(--space-medium) 4vw;
+  align-items: center;
+
+  @include from(tablet) {
+    grid-template-columns: 30fr 66fr;
+  }
+}
+
+// On phones the picture comes first, then its text.
+.inspect-text {
+  order: 1;
+
+  @include from(tablet) {
+    order: 0;
+  }
+}
+
+.inspect-problem {
+  @include headline;
+
+  font-size: clamp(1.4375rem, 2.1vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.16;
+}
+
+.inspect-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem 1.5rem;
+  align-items: center;
+  margin-top: 1.75rem;
+}
+
+.inspect-headline {
+  font-size: clamp(1.875rem, 3.6vw, 3.625rem);
+}
+
+.inspect-explanation {
+  max-width: 46ch;
+  margin-top: 0.75em;
+}
+
+.coming-later {
+  color: var(--color-slate);
+}
+
+.next-project {
+  display: grid;
+  gap: var(--space-medium);
+  align-items: end;
+  padding: var(--space-section) var(--page-margin);
+  text-decoration: none;
+
+  @include from(tablet) {
+    grid-template-columns: 1fr auto;
+  }
+
+  &:hover {
+    color: var(--color-blue);
+  }
+
+  &:focus-visible {
+    outline-offset: calc(-2 * var(--line-width));
+  }
+}
+
+.next-project-name {
+  margin-top: 0.1em; // its tight lines would otherwise overlap the label above
+  font-size: clamp(2.75rem, 9vw, 9.375rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.next-project-image {
+  width: clamp(8.75rem, 24vw, 23.75rem);
+}
