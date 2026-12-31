@@ -1,9 +1,8 @@
 import { projects } from './data/projects.ts'
 import { site } from './data/site.ts'
-import { caseStudy } from './templates/case-study.ts'
-import { home } from './templates/home.ts'
-import type { Html } from './templates/html.ts'
-import { layout } from './templates/layout.ts'
+import { caseStudy, caseStudyFooter } from './templates/case-study.ts'
+import { home, homeFooter } from './templates/home.ts'
+import { layout, type Content, type Meta } from './templates/layout.ts'
 import { notFound } from './templates/not-found.ts'
 
 export interface Page {
@@ -14,20 +13,34 @@ export interface Page {
   html: string
 }
 
-function page(url: string, title: string, description: string, content: Html): Page {
+function page(url: string, meta: Meta, content: Content): Page {
   const file = url.endsWith('/') ? `${url.slice(1)}index.html` : url.slice(1)
-  return { url, file, html: layout({ title, description }, content) }
+  return { url, file, html: layout(meta, content) }
+}
+
+function firstSentence(text: string): string {
+  return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text
 }
 
 export const pages: readonly Page[] = [
-  page('/', site.home.title, site.home.description, home(projects)),
-  ...projects.map((project) =>
+  page('/', site.home, { main: home(projects), footer: homeFooter(), opening: true }),
+  ...projects.map((project, index) =>
     page(
       `/projects/${project.slug}/`,
-      `${project.name}, a project by ${site.name}`,
-      project.problem,
-      caseStudy(project),
+      {
+        title: `${project.name}, a project by ${site.name}`,
+        description: firstSentence(project.problem),
+      },
+      {
+        // The last project leads back to the first.
+        main: caseStudy(project, projects[index + 1] ?? projects[0] ?? project),
+        footer: caseStudyFooter(),
+      },
     ),
   ),
-  page('/404.html', site.notFound.title, site.notFound.headline, notFound()),
+  page(
+    '/404.html',
+    { title: site.notFound.title, description: site.notFound.headline },
+    { main: notFound() },
+  ),
 ]

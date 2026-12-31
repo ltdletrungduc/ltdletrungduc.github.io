@@ -71,9 +71,8 @@ video {
   height: auto;
 }
 
-/* Added: menus and project lists are lists without bullets. */
-ul[class],
-ol[class] {
+/* Added: menus and project lists are lists without bullets. `:where` lets any class override it. */
+:where(ul[class], ol[class]) {
   padding: 0;
   list-style: none;
 }

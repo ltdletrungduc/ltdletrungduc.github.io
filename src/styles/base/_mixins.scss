@@ -1,0 +1,25 @@
+@use 'sass:map';
+
+$screens: (
+  'tablet': 47.5rem,
+  'desktop': 68.75rem,
+);
+
+/// Styles for this screen size and wider: `@include from(tablet)`.
+@mixin from($screen) {
+  @if not map.has-key($screens, $screen) {
+    @error 'Unknown screen size "#{$screen}". Use one of: #{map.keys($screens)}.';
+  }
+
+  @media (width >= #{map.get($screens, $screen)}) {
+    @content;
+  }
+}
+
+/// The designed headline look, for text that is not already a heading.
+@mixin headline {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}

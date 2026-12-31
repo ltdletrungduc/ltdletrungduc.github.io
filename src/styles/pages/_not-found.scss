@@ -1,0 +1,14 @@
+.not-found {
+  display: grid;
+  gap: var(--space-large);
+  justify-items: start;
+  padding: var(--space-section) var(--page-margin);
+}
+
+.not-found-headline {
+  max-width: 10ch;
+  font-size: var(--size-page-title);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}

@@ -59,7 +59,7 @@ src/
   pages.ts         the list of every page
   data/            all wording and projects
   templates/       the HTML of each kind of page
-  images/          pictures, by project
+  images/          original pictures, by project
   scripts/motion/  one file per motion effect
   styles/
     main.scss      loads everything, in this order
@@ -67,12 +67,10 @@ src/
     layout/        header, footer
     components/    one file per reusable part
     pages/         one file per page or home section
-plugins/           turns src/pages.ts into HTML files
-tests/             browser tests, size limits, mock text guard
+plugins/           turns src/pages.ts into HTML files, and shrinks images
+tests/             browser tests, size limits, image and mock text guards
 dist/              the built site: never edit it
 ```
-
-Some style folders do not exist yet. Create each one with its first file.
 
 ## Code style
 
@@ -87,7 +85,8 @@ Some style folders do not exist yet. Create each one with its first file.
 - Wording lives in `src/data/`, never in a template.
 - Links between pages end with a slash. (Checked)
 - Use real links and buttons, one `h1` per page, and a description on every image. (Checked, except links and buttons)
-- Every image has `width` and `height`. (Checked)
+- Show images with `picture()` from `src/templates/picture.ts`. It adds `width` and `height`, and the build swaps the original for smaller files. (Checked)
+- Highlight areas in `src/data/projects.ts` are in pixels of the original screenshot, and lie inside it. (Checked)
 - Search engines are controlled only by `allowSearchEngines` in `src/data/site.ts`. Leave it `false` while any mock text or placeholder remains. (Checked) Do not also block them in `robots.txt`: they could then not read the `noindex` tag.
 
 ### Styles

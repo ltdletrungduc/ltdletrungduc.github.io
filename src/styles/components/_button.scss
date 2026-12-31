@@ -1,0 +1,21 @@
+.button {
+  display: inline-block;
+  padding: 0.95em 1.5em;
+  border-radius: 100vmax;
+  background: var(--color-blue);
+  color: var(--color-white);
+  font-family: var(--font-headline);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-black);
+  }
+}
+
+.button-large {
+  font-size: clamp(1.75rem, 4.6vw, 4.5rem);
+  letter-spacing: -0.03em;
+}
